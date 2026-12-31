@@ -1,4 +1,4 @@
-/* Homepage styles. Self-contained: the blog and 404 pages use main.css instead. */
+/* Site styles, loaded on every page by BaseLayout. Blog posts add blog-post.css. */
 *,
 *::before,
 *::after {

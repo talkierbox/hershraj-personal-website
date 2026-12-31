@@ -63,10 +63,10 @@ export const questions: Question[] = [
         abstract:
           'Should the behavioral norms governing multi-agent AI systems emerge from within, through agent self-governance, or be discovered from outside, through optimization? We run the first controlled comparison of internal deliberation and external evolution across three social environments and 180 simulation runs. Evolution significantly outperforms deliberation in collective-action settings, yet its advantage inverts once incentives shift, at times forcing value-destroying cooperation. Tellingly, deliberation never proposes punishment, the cooperation-sustaining mechanism evolution reliably finds, suggesting external optimization wins on peaks while internal self-governance trades peaks for structural responsiveness.',
         figure: {
-          src: '/papers/internal-vs-external-council.svg',
-          alt: 'Left: agents deliberating around a round table. Right: candidate constitutions ranked on a leaderboard with the fittest one selected.',
-          width: 360,
-          height: 240,
+          src: '/papers/internal-vs-external.svg',
+          alt: 'Line chart of stability score as the payoff from cooperating falls from 1.5× to 0.75×. Evolution stays flat near 0.47, while deliberation rises from 0.38 to 0.54 and overtakes it.',
+          width: 240,
+          height: 180,
         },
         links: [
           { label: 'arXiv', href: 'https://arxiv.org/abs/2605.09128' },
@@ -86,9 +86,9 @@ export const questions: Question[] = [
           'We study adversarial co-evolution of natural-language LLM constitutions, pitting Blue cooperators against Red free-riders over 30 generations in a Public Goods Game and a spatial grid-world. Both factions converge to a near-parity equilibrium (S ≈ 0.78), and adversarial pressure only emerges under a coupled score-advantage fitness target with an adequate evaluation budget. The evolved Red constitutions serve as interpretable red-team artifacts for stress-testing future cooperative designs.',
         figure: {
           src: '/papers/constitutional-arms-race.svg',
-          alt: 'Two co-evolving fitness trajectories, Blue cooperators and Red free-riders, starting far apart and converging to a near-parity equilibrium band at S approximately 0.78 over 30 generations of co-evolution.',
-          width: 360,
-          height: 240,
+          alt: 'Line chart of stability score over 30 generations. Cooperators climb from 0.37 to 0.78. Free-riders start at 0.18, catch up around generation 18, and level off at the same score.',
+          width: 240,
+          height: 180,
         },
         links: [{ label: 'arXiv', href: 'https://arxiv.org/abs/2605.26448' }],
       },
