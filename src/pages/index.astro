@@ -1,38 +1,131 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Sidebar from '../components/Sidebar.astro';
-import BlogSection from '../components/sections/BlogSection.astro';
-import CourseworkSection from '../components/sections/CourseworkSection.astro';
-import EducationSection from '../components/sections/EducationSection.astro';
-import IndustrySection from '../components/sections/IndustrySection.astro';
-import PersonalSection from '../components/sections/PersonalSection.astro';
-import ProjectsSection from '../components/sections/ProjectsSection.astro';
-import ResearchSection from '../components/sections/ResearchSection.astro';
-import TeachingSection from '../components/sections/TeachingSection.astro';
+// Homepage, in the style of Jon Barron's academic page (https://jonbarron.info).
+import '@fontsource/lato/400.css';
+import '@fontsource/lato/400-italic.css';
+import '@fontsource/lato/700.css';
+import '../styles/home.css';
+import { ME, questions } from '../data/research';
+
+const HIGHLIGHTED = ['2602.00755', '2605.09128'];
+
+// arXiv IDs sort by date, so this is newest first.
+const arxivId = (href: string) => href.split('/').pop() ?? '';
+const papers = questions
+  .flatMap((q) => q.papers)
+  .sort((a, b) => arxivId(b.href).localeCompare(arxivId(a.href)));
+
+const jobs = [
+  { company: 'Stealth startup', role: 'Member of Technical Staff', dates: 'Jan 2026 – Present', work: 'AI-native video' },
+  { company: 'Property Finder', role: 'Machine Learning Engineering Intern', dates: 'May – Aug 2025', work: 'Real estate price forecasting' },
+  { company: 'LexARI', role: 'Software Engineering Intern', dates: 'Aug – Oct 2023', work: 'AI-native legal research' },
+];
 ---
 
-<BaseLayout
-  title="Hershraj Niranjani"
-  description="Hershraj's personal website."
->
-  <div class="container">
-    <Sidebar />
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hershraj Niranjani</title>
+    <meta name="description" content="Hershraj Niranjani researches multi-agent coordination, program synthesis, and structured reasoning with large models." />
+    <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="bio">
+        <div>
+          <h1>Hershraj Niranjani</h1>
+          <p>
+            I’m a researcher and engineer in San Francisco. I work on AI-native video as a Member of Technical Staff at a
+            stealth-mode startup, where I’ve been fortunate to be advised by
+            <a href="http://robots.stanford.edu/">Sebastian Thrun</a> and
+            <a href="https://github.com/bichenwuucb">Bichen Wu</a>.
+          </p>
+          <p>
+            I was one of the first members of the <a href="https://www.shiba-ai.jp/">Shiba AI</a> lab, where I worked on multi-agent coordination and AI safety.
+          </p>
+          <p>
+            I recently graduated from UC Berkeley with a degree in EECS. At
+            <a href="https://bair.berkeley.edu/">BAIR</a>, I worked on LLM-guided program synthesis with
+            <a href="https://matteoguarrera.github.io/">Matteo Guarrera</a> and
+            <a href="https://carlobosio.github.io/">Carlo Bosio</a>, which won the EECS Evergreen Undergraduate Research
+            Award.
+          </p>
+          <p class="bio-links">
+            <span>hershraj [at] berkeley.edu</span>
+            <a href="https://scholar.google.com/citations?user=k52rYdgAAAAl">Scholar</a>
+            <a href="https://github.com/talkierbox">GitHub</a>
+            <a href="https://linkedin.com/in/hershrajn">LinkedIn</a>
+            <a href="/blog/hello-world">Blog</a>
+          </p>
+        </div>
+        <img src="/self-640.webp" alt="Hershraj Niranjani" width="640" height="640" />
+      </header>
 
-    <main class="content">
-      <nav class="tabs" aria-label="Site sections"></nav>
+      <section>
+        <h2>Research</h2>
+        <p>
+          I’m interested in getting large models to reason and search effectively in structured domains, including
+          multi-agent systems, program synthesis, and robotics. Some papers are <mark>highlighted</mark>.
+        </p>
 
-      <BlogSection />
-      <ProjectsSection />
-      <EducationSection />
-      <ResearchSection />
-      <TeachingSection />
-      <CourseworkSection />
-      <IndustrySection />
-      <PersonalSection />
+        <div class="papers">
+          {papers.map((p) => (
+            <article class:list={['paper', { highlighted: HIGHLIGHTED.includes(arxivId(p.href)) }]}>
+              <div class="thumb">
+                <img src={p.figure.src} alt={p.figure.alt} width={p.figure.width} height={p.figure.height} />
+              </div>
+              <div>
+                <h3><a href={p.href}>{p.title}</a></h3>
+                <p>
+                  {p.authors.split(', ').map((a, i, all) => (
+                    <Fragment>{a === ME ? <strong>{a}</strong> : a}{i < all.length - 1 ? ', ' : ''}</Fragment>
+                  ))}
+                </p>
+                <p><em>{p.venue}</em></p>
+                <p class="paper-links">
+                  {p.links.map((l) => <a href={l.href} aria-label={`${l.label}: ${p.title}`}>{l.label}</a>)}
+                </p>
+                <p class="finding" set:html={p.finding} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <ul class="jobs">
+          {jobs.map((j) => (
+            <li>
+              <span><strong>{j.company}</strong>, {j.role}</span>
+              <span class="dates">{j.dates}</span>
+              <span class="work">{j.work}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Teaching</h2>
+        <p>
+          I was on course staff at Berkeley for CS 170 (algorithms) and CS 61A (intro programming).
+        </p>
+        <p>
+          I was also part of Computer Science Mentors (CSM) as a senior mentor for CS 70 (discrete math
+          and probability) and a junior mentor for CS 61A and CS 70.
+        </p>
+        <p>Helping difficult concepts click is the most rewarding thing I do.</p>
+      </section>
+
+      <footer>
+        Layout based on <a href="https://jonbarron.info/">Jon Barron’s website</a>.
+      </footer>
     </main>
-  </div>
-
-  <script is:inline src="/scripts/personal-slideshow-registry.js"></script>
-  <script is:inline src="/scripts/main.js"></script>
-  <script is:inline src="/scripts/blog-search.js"></script>
-</BaseLayout>
+  </body>
+</html>

@@ -1,0 +1,205 @@
+/* Homepage styles. Self-contained: the blog and 404 pages use main.css instead. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #fff;
+  color: #000;
+  font-family: Lato, Verdana, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: #1467bd;
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  color: #b85c00;
+  text-decoration: underline;
+}
+
+.page {
+  max-width: 53rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3rem;
+}
+
+.bio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14rem;
+  gap: 3rem;
+  align-items: center;
+}
+
+.bio img {
+  border-radius: 50%;
+}
+
+h1 {
+  font-size: 2.125rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.bio p + p,
+section > p + p {
+  margin-top: 0.875rem;
+}
+
+.bio-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Slash separators, kept out of the text so they are not read aloud. */
+.bio-links > :not(:last-child)::after,
+.paper-links > :not(:last-child)::after {
+  content: '/' / '';
+  display: inline-block;
+  color: #666;
+  margin: 0 0.5rem;
+}
+
+section {
+  margin-top: 2.75rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 0.625rem;
+}
+
+mark,
+.highlighted {
+  background: #ffffd0;
+}
+
+.papers {
+  display: grid;
+  gap: 0.625rem;
+  margin: 1.25rem -1rem 0;
+}
+
+.paper {
+  display: grid;
+  grid-template-columns: 12.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.125rem 1rem;
+}
+
+.thumb {
+  background: #fff;
+  padding: 0.25rem;
+}
+
+.thumb img {
+  width: 100%;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 0.125rem;
+}
+
+.finding {
+  margin-top: 0.625rem;
+}
+
+sub {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+.jobs {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.jobs li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 1.5rem;
+}
+
+.dates,
+.work {
+  color: #555;
+}
+
+.work {
+  flex-basis: 100%;
+}
+
+footer {
+  margin-top: 3rem;
+  text-align: right;
+  font-size: 0.875rem;
+  color: #555;
+}
+
+@media (max-width: 40rem) {
+  .page {
+    padding: 1.5rem 1.25rem 2.5rem;
+  }
+
+  .bio {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .bio img {
+    order: -1;
+    width: 10rem;
+    margin: 0 auto;
+  }
+
+  .papers {
+    margin-inline: -1.25rem;
+  }
+
+  .paper {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 1.25rem;
+  }
+
+  .thumb {
+    width: 15rem;
+  }
+
+  .jobs {
+    gap: 0.875rem;
+  }
+
+  .jobs li {
+    display: grid;
+  }
+}
